@@ -18,7 +18,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d0e10" />
+    <meta name="theme-color" content="#0b0d12" />
     <link rel="icon" href="/img/coding.png" type="image/png" />
     <title>{title}</title>
 
@@ -34,13 +34,6 @@ const {
       integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59"
       crossorigin="anonymous"
     />
-    {
-      import.meta.env.DEV && (
-        <script is:inline>
-          {`const p = localStorage.getItem('dev-palette'); if (p) document.documentElement.dataset.palette = p;`}
-        </script>
-      )
-    }
     <script is:inline src="https://kit.fontawesome.com/c81fa2e0d0.js" crossorigin="anonymous"></script>
   </head>
   <body>

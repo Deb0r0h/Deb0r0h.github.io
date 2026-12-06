@@ -1,6 +1,7 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { education, experience } from '../data/resume';
+import { site } from '../data/site';
 
 const groups = [
   {
@@ -35,6 +36,9 @@ const groups = [
         the way I specialized in <strong>autonomous and industrial robots</strong>, <strong>computer vision</strong> and{' '}
         <strong>natural language processing</strong>. Today I'm a software engineer at PLANK.
       </p>
+      <div class="resume-cv">
+        <a class="btn" href={site.cvPath} target="_blank" rel="noopener">Download CV <span aria-hidden="true">↗</span></a>
+      </div>
 
       {
         groups.map((g) => (

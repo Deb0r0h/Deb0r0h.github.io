@@ -6,8 +6,7 @@ import { site } from '../data/site';
   <div class="wrap hero-inner">
     <div class="hero-text">
       <p class="eyebrow">
-        <span>{site.role}</span>
-        <span aria-hidden="true">/</span>
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
         <span>{site.location}</span>
       </p>
       <h1 class="hero-name">
@@ -20,16 +19,12 @@ import { site } from '../data/site';
         >. Before that, I studied how robots move and how machines see: MSc in Computer Engineering, AI &amp; Robotics
         at the University of Padua.
       </p>
-      <div class="hero-actions">
-        <a class="btn" href={site.cvPath} target="_blank" rel="noopener">Download CV <span aria-hidden="true">↗</span></a>
-        <a class="link-arrow" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
-      </div>
     </div>
 
     <figure class="hero-figure">
       <canvas class="splat-canvas" id="splat" aria-hidden="true"></canvas>
       <figcaption class="mono">
-        <span>fig. 1 · my initials as <span data-splat-count>2,000</span> 3D gaussians<span class="splat-hint"> · drag to rotate</span></span>
+        <span>fig. 1 · a robotic arm as <span data-splat-count>2,000</span> 3D gaussians<span class="splat-hint"> · drag to rotate</span></span>
         <span class="splat-status" data-splat-iter>iter 0 / 30,000</span>
       </figcaption>
     </figure>

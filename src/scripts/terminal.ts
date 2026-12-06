@@ -17,7 +17,7 @@ interface Command {
   run: (args: string[], tk: Token) => void | Promise<void>;
 }
 
-const PROMPT = '<span class="t-user">gabriel@portfolio</span>:<span class="t-path">~</span>$ ';
+const PROMPT = '<span class="t-user">guest@gabriel</span>:<span class="t-path">~</span>$ ';
 const SPIN = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
 const CANCEL = Symbol('cancel');
 
@@ -143,7 +143,7 @@ export function initTerminal(): void {
       desc: 'who is this guy?',
       run() {
         print('<span class="t-bold">Gabriel Taormina</span> · Software Engineer @ <span class="t-accent">PLANK</span>');
-        print('<span class="t-dim">Robots, computer vision, AI and a fair amount of coffee.</span>');
+        print('<span class="t-dim">Robots, computer vision, AI and a fair amount of pizza.</span>');
       },
     },
 
@@ -171,7 +171,7 @@ export function initTerminal(): void {
         ];
         const k = (label: string, value: string) => '<span class="t-accent t-bold">' + label + '</span>: ' + value;
         const info = [
-          '<span class="t-user t-bold">gabriel</span>@<span class="t-user t-bold">portfolio</span>',
+          '<span class="t-user t-bold">guest</span>@<span class="t-user t-bold">gabriel</span>',
           '<span class="t-dim">─────────────────</span>',
           k('OS', 'Human v' + years + ' (Verona build)'),
           k('Uptime', years + ' years, ' + days + ' days'),
@@ -179,7 +179,7 @@ export function initTerminal(): void {
           k('Kernel', 'Computer Eng. · AI &amp; Robotics'),
           k('Shell', 'zsh + way too many aliases'),
           k('Stack', 'C++ · Python · TS · ROS · PyTorch'),
-          k('Coffee', '<span class="t-yellow">' + bar(80, 10) + '</span> 80%'),
+          k('Pizza', '<span class="t-accent">' + bar(80, 10) + '</span> 80%'),
         ];
         const wide = cols() >= 56;
         if (wide) {
@@ -190,13 +190,6 @@ export function initTerminal(): void {
           print('');
           info.forEach((l) => print(l));
         }
-        print('');
-        print(
-          (wide ? '                   ' : '') +
-            ['#ff5f57', '#febc2e', '#28c840', '#ff6a3d', '#89dceb', '#f5c2e7']
-              .map((c) => '<span style="color:' + c + '">███</span>')
-              .join(''),
-        );
       },
     },
 
@@ -232,7 +225,7 @@ export function initTerminal(): void {
           return;
         }
         const pkgs = [
-          'left-pad', 'is-even', 'is-odd', 'coffee-machine', 'procrastinate', 'stackoverflow-copy-paste',
+          'left-pad', 'is-even', 'is-odd', 'pizza-oven', 'procrastinate', 'stackoverflow-copy-paste',
           'works-on-my-machine', 'semicolon-detector', 'node_modules-black-hole', 'it-compiles',
         ];
         const line = print('');
@@ -243,7 +236,7 @@ export function initTerminal(): void {
         });
         line.innerHTML = '';
         print('added <span class="t-bold">1337</span> packages in 4.2s');
-        print('<span class="t-yellow">42</span> packages are looking for funding (so am I, for coffee)');
+        print('<span class="t-yellow">42</span> packages are looking for funding');
         print('found <span class="t-green">0</span> vulnerabilities');
       },
     },
@@ -251,7 +244,7 @@ export function initTerminal(): void {
     train: {
       desc: 'train a neural network (sort of)',
       async run(_args, tk) {
-        print('<span class="t-dim">Loading dataset: 60.000 pictures of coffee cups…</span>');
+        print('<span class="t-dim">Loading dataset: 60.000 manga panels (reading right to left)…</span>');
         await sleep(500, tk);
         const epochs = 5;
         for (let e = 1; e <= epochs; e++) {
@@ -267,15 +260,15 @@ export function initTerminal(): void {
             loss.toFixed(3) + '</span>  acc: <span class="t-green">' + acc + '%</span>';
         }
         print(
-          '<span class="t-green">✓</span> Model saved to <span class="t-accent">brain.pt</span> <span class="t-dim">(warning: slight overfitting on espresso)</span>',
+          '<span class="t-green">✓</span> Model saved to <span class="t-accent">brain.pt</span> <span class="t-dim">(warning: its power level is over 9000)</span>',
         );
       },
     },
 
-    coffee: {
-      desc: 'brew some fuel',
+    pizza: {
+      desc: 'bake some fuel',
       async run(_args, tk) {
-        const steps = ['grinding beans', 'heating water to 92°C', 'extracting espresso', 'adding a pinch of love'];
+        const steps = ['kneading the dough', 'letting it rise for 24h', 'adding tomato & mozzarella', 'baking at 450°C for 90s'];
         for (const step of steps) {
           const line = print('');
           await frames(tk, 11, 45, (i) => {
@@ -284,14 +277,14 @@ export function initTerminal(): void {
               (i === 10 ? ' <span class="t-green">✓</span>' : '…');
           });
         }
-        const cup = pre('t-yellow');
-        const steam = ['  ( (     ', '   ) )    ', '  ( (     '];
-        const steam2 = ['   ) )    ', '  ( (     ', '   ) )    '];
-        const base = [' ........  ', ' |      |]', ' \\      / ', "  `----'  "];
+        const slice = pre('t-yellow');
+        const steam = ['   ( (    ', '    ) )   ', '   ( (    '];
+        const steam2 = ['    ) )   ', '   ( (    ', '    ) )   '];
+        const base = [' ________ ', ' \\ o  . / ', '  \\ . o/  ', '   \\o /   ', '    \\/    '];
         await frames(tk, 12, 180, (i) => {
-          cup.textContent = (i % 2 ? steam2 : steam).concat(base).join('\n');
+          slice.textContent = (i % 2 ? steam2 : steam).concat(base).join('\n');
         });
-        print('Your coffee is ready. Productivity +42%', 't-green');
+        print('Your pizza is ready. Productivity +42%', 't-green');
       },
     },
 
@@ -461,7 +454,7 @@ export function initTerminal(): void {
           return;
         }
         [
-          ['a1c0ffe', 'feat: add coffee as a hard dependency'],
+          ['5a1ce42', 'feat: add pizza as a hard dependency'],
           ['b16b00b', 'fix: bug introduced by the previous fix'],
           ['0ddba11', 'revert: revert "revert: fix"'],
           ['f00dbad', 'chore: rename x to x2 for clarity'],
@@ -567,20 +560,20 @@ export function initTerminal(): void {
           print('🚨 Nice try. This incident will be reported.', 't-err');
           return;
         }
-        const line = print('[sudo] password for gabriel: ');
+        const line = print('[sudo] password for guest: ');
         for (let i = 0; i < 8; i++) {
           await sleep(120, tk);
           line.innerHTML += '*';
         }
         await sleep(400, tk);
-        print('gabriel is not in the sudoers file. This incident will be reported.', 't-err');
+        print('guest is not in the sudoers file. This incident will be reported.', 't-err');
       },
     },
 
     date: {
       desc: 'what time is it?',
       run() {
-        print(esc(new Date().toString()) + ' <span class="t-dim">(coffee time, probably)</span>');
+        print(esc(new Date().toString()) + ' <span class="t-dim">(pizza time, probably)</span>');
       },
     },
 
@@ -621,7 +614,8 @@ export function initTerminal(): void {
   const ALIASES: Record<string, string> = {
     python: 'train',
     python3: 'train',
-    brew: 'coffee',
+    bake: 'pizza',
+    margherita: 'pizza',
     robotsay: 'cowsay',
     neo: 'matrix',
     gaussian: 'splat',
@@ -688,7 +682,7 @@ export function initTerminal(): void {
         await sleep(900, tk);
       }
       print('');
-      print('Your turn! Type <span class="t-accent">help</span> to see what else I can do 👀');
+      print('Your turn! Type <span class="t-accent">help</span> to see what else I can do');
     } catch (e) {
       if (e !== CANCEL) throw e;
       out!.querySelector('.t-cursor')?.remove();

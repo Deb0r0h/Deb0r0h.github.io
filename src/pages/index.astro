@@ -8,7 +8,6 @@ import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-import PalettePicker from '../components/PalettePicker.astro';
 import { site } from '../data/site';
 ---
 
@@ -23,5 +22,4 @@ import { site } from '../data/site';
     <Contact />
   </main>
   <Footer />
-  {import.meta.env.DEV && <PalettePicker />}
 </Layout>

@@ -1,10 +1,15 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { projects } from '../data/projects';
+import { contacts } from '../data/contacts';
+
+/** quanti progetti mostrare al massimo: il resto è su GitHub */
+const MAX_PROJECTS = 4;
 
 const dev = import.meta.env.DEV;
 // le bozze si vedono solo in sviluppo
-const visible = projects.filter((p) => dev || !p.draft);
+const visible = projects.filter((p) => dev || !p.draft).slice(0, MAX_PROJECTS);
+const github = contacts.find((c) => c.key === 'github')!;
 ---
 
 <section class="section" id="projects">
@@ -56,6 +61,16 @@ const visible = projects.filter((p) => dev || !p.draft);
             );
           })
         }
+        <li class="project-more">
+          <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label="More projects on GitHub (opens in a new tab)">
+            <span class="project-more-plus" aria-hidden="true">+</span>
+            <span class="project-more-label">
+              More on GitHub
+              <span class="mono">{github.handle}</span>
+            </span>
+            <span class="project-more-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
       </ol>
     </div>
   </div>
