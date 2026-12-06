@@ -1,25 +1,33 @@
 ---
 import SectionHead from './SectionHead.astro';
+import { toLang, useTranslations } from '../i18n';
 
-const facts = [
-  { k: 'Born', v: '27.12.1999, Verona' },
-  { k: 'Based in', v: 'Venice, IT' },
-  { k: 'Now', v: 'Software engineer at PLANK' },
-  { k: 'Studied', v: 'MSc AI & Robotics, UniPD' },
-];
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const facts = {
+  en: [
+    { k: 'Born', v: '27.12.1999, Verona' },
+    { k: 'Based in', v: 'Venice, IT' },
+    { k: 'Now', v: 'Software engineer at PLANK' },
+    { k: 'Studied', v: 'MSc AI & Robotics, UniPD' },
+  ],
+  it: [
+    { k: 'Nato', v: '27.12.1999, Verona' },
+    { k: 'Vivo a', v: 'Venezia, IT' },
+    { k: 'Oggi', v: 'Software engineer in PLANK' },
+    { k: 'Studi', v: 'LM AI & Robotics, UniPD' },
+  ],
+}[lang];
 ---
 
 <section class="section" id="about">
   <div class="wrap section-grid">
-    <SectionHead index={1} title="About" />
+    <SectionHead index={1} title={t.about} />
     <div class="section-body about">
-      <p class="about-lead">
-        Passionate about technology, research and software development. I'm particularly interested in artificial
-        intelligence and how it can be used to make life better. I live in Venice, but there is a whole world to
-        discover.
-      </p>
+      <p class="about-lead">{t.aboutLead}</p>
       <div class="about-side">
-        <img class="about-photo" src="/img/test.jpeg" width="344" height="332" alt="Portrait of Gabriel Taormina" />
+        <img class="about-photo" src="/img/test.jpeg" width="344" height="332" alt={t.portraitAlt} />
         <dl class="facts mono">
           {
             facts.map((f) => (

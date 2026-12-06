@@ -1,30 +1,29 @@
 ---
 import { site } from '../data/site';
+import { toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
-<section class="hero" aria-label="Intro">
+<section class="hero" aria-label={t.intro}>
   <div class="wrap hero-inner">
     <div class="hero-text">
       <p class="eyebrow">
         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-        <span>{site.location}</span>
+        <span>{site.location[lang]}</span>
       </p>
       <h1 class="hero-name">
         <span>Gabriel</span>
         <span>Taormina</span>
       </h1>
-      <p class="hero-lead">
-        I build web and mobile software at <a href="https://www.plank.global/public/" target="_blank" rel="noopener"
-          >PLANK</a
-        >. Before that, I studied how robots move and how machines see: MSc in Computer Engineering, AI &amp; Robotics
-        at the University of Padua.
-      </p>
+      <p class="hero-lead" set:html={t.heroLead} />
     </div>
 
     <figure class="hero-figure">
       <canvas class="splat-canvas" id="splat" aria-hidden="true"></canvas>
       <figcaption class="mono">
-        <span>fig. 1 · a robotic arm as <span data-splat-count>2,000</span> 3D gaussians<span class="splat-hint"> · drag to rotate</span></span>
+        <span>{t.splatCaption} <span data-splat-count>2,000</span> {t.splatGaussians}<span class="splat-hint"> · {t.splatHint}</span></span>
         <span class="splat-status" data-splat-iter>iter 0 / 30,000</span>
       </figcaption>
     </figure>

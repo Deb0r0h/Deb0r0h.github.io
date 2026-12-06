@@ -3,6 +3,7 @@
 import { contacts } from '../data/contacts';
 import { site } from '../data/site';
 import { programming, languages, operatingSystems, other } from '../data/skills';
+import { toLang, tr } from '../i18n';
 
 /** token del comando (o della demo) in esecuzione: serve a interromperlo con Ctrl+C */
 interface Token {
@@ -29,6 +30,8 @@ export function initTerminal(): void {
   const input = document.getElementById('terminal-input') as HTMLInputElement | null;
   if (!term || !body || !out || !form || !input) return;
 
+  // il terminale parla sempre inglese, ma il CV segue la lingua della pagina
+  const lang = toLang(document.documentElement.lang);
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
   let current: Token | null = null;
@@ -196,12 +199,17 @@ export function initTerminal(): void {
     skills: {
       desc: 'my skills, in ASCII',
       async run(_args, tk) {
-        const groups = [programming, languages, operatingSystems, { title: 'Tools & frameworks', skills: other.columns.flat() }];
+        const groups = [
+          programming,
+          languages,
+          operatingSystems,
+          { title: { en: 'Tools & frameworks', it: 'Tools & frameworks' }, skills: other.columns.flat() },
+        ];
         for (const g of groups) {
           print('');
-          print('<span class="t-bold t-accent"># ' + esc(g.title) + '</span>');
+          print('<span class="t-bold t-accent"># ' + esc(g.title.en) + '</span>');
           if (!g.skills.some((s) => s.level !== undefined) || g === operatingSystems) {
-            print(esc(g.skills.map((s) => s.name).join(' · ')));
+            print(esc(g.skills.map((s) => tr(s.name, 'en')).join(' · ')));
             continue;
           }
           for (const s of g.skills) {
@@ -210,7 +218,7 @@ export function initTerminal(): void {
             await frames(tk, 11, 18, (i) => {
               const p = Math.round((value * i) / 10);
               line.innerHTML =
-                esc(s.name.slice(0, 20).padEnd(21)) + '<span class="t-accent">' + bar(p, 20) + '</span> ' + p + '%';
+                esc(tr(s.name, 'en').slice(0, 20).padEnd(21)) + '<span class="t-accent">' + bar(p, 20) + '</span> ' + p + '%';
             });
           }
         }
@@ -514,7 +522,7 @@ export function initTerminal(): void {
         const f = (args[0] || '').toLowerCase();
         if (f === 'cv' || f === 'cv.pdf') {
           print('Opening CV…');
-          window.open(site.cvPath, '_blank', 'noopener');
+          window.open(site.cvPath[lang], '_blank', 'noopener');
         } else {
           print('Usage: open cv', 't-dim');
         }

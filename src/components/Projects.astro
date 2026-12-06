@@ -2,6 +2,10 @@
 import SectionHead from './SectionHead.astro';
 import { projects } from '../data/projects';
 import { contacts } from '../data/contacts';
+import { toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 /** quanti progetti mostrare al massimo: il resto è su GitHub */
 const MAX_PROJECTS = 4;
@@ -14,7 +18,7 @@ const github = contacts.find((c) => c.key === 'github')!;
 
 <section class="section" id="projects">
   <div class="wrap section-grid">
-    <SectionHead index={3} title="Projects" />
+    <SectionHead index={3} title={t.projects} />
     <div class="section-body">
       <ol class="projects">
         {
@@ -23,7 +27,7 @@ const github = contacts.find((c) => c.key === 'github')!;
             return (
               <li class:list={['project', { 'project-draft': p.draft, 'project-no-media': !hasMedia }]}>
                 {p.image ? (
-                  <img class="project-media" src={p.image.src} alt={p.image.alt} loading="lazy" />
+                  <img class="project-media" src={p.image.src} alt={p.image.alt[lang]} loading="lazy" />
                 ) : (
                   hasMedia && (
                     <div class="project-media project-media-todo mono">
@@ -38,8 +42,8 @@ const github = contacts.find((c) => c.key === 'github')!;
                     {p.draft && <span class="project-draft-tag">draft · dev only</span>}
                   </p>
                   <h3>{p.title}</h3>
-                  <p class="project-context">{p.context}</p>
-                  <p class="project-desc">{p.description}</p>
+                  <p class="project-context">{p.context[lang]}</p>
+                  <p class="project-desc">{p.description[lang]}</p>
                   {p.tags.length > 0 && (
                     <ul class="tags mono">
                       {p.tags.map((t) => (
@@ -62,10 +66,10 @@ const github = contacts.find((c) => c.key === 'github')!;
           })
         }
         <li class="project-more">
-          <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label="More projects on GitHub (opens in a new tab)">
+          <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label={t.moreOnGithubAria}>
             <span class="project-more-plus" aria-hidden="true">+</span>
             <span class="project-more-label">
-              More on GitHub
+              {t.moreOnGithub}
               <span class="mono">{github.handle}</span>
             </span>
             <span class="project-more-arrow" aria-hidden="true">↗</span>

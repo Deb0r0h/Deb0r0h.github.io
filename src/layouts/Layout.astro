@@ -1,19 +1,23 @@
 ---
 import '../styles/style.css';
+import { defaultLang, homePath, languages, toLang, useTranslations, type Lang } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const {
-  title,
-  description = 'Gabriel Taormina, software engineer in Venice. Computer vision, robotics, 3D reconstruction and the web.',
-} = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { title, description = t.metaDescription } = Astro.props;
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+  lang: l,
+  href: new URL(homePath(l), Astro.site).href,
+}));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,6 +25,8 @@ const {
     <meta name="theme-color" content="#0b0d12" />
     <link rel="icon" href="/img/coding.png" type="image/png" />
     <title>{title}</title>
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePath(defaultLang), Astro.site).href} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +43,7 @@ const {
     <script is:inline src="https://kit.fontawesome.com/c81fa2e0d0.js" crossorigin="anonymous"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
     <slot />
   </body>
 </html>

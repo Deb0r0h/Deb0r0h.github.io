@@ -1,24 +1,26 @@
+import type { Localized } from '../i18n';
+
 export interface Skill {
-  name: string;
+  name: string | Localized;
   /** classi dell'icona (Devicon o Font Awesome) */
   icon?: string;
   /** emoji al posto dell'icona */
   emoji?: string;
   /** nota in grigio accanto al nome */
-  note?: string;
+  note?: string | Localized;
   /** livello 0-100: se presente viene disegnata la barra */
   level?: number;
 }
 
 export interface SkillGroup {
-  title: string;
+  title: Localized;
   /** true: la barra parte da 0 e si riempie quando la sezione entra nello schermo */
   animated?: boolean;
   skills: Skill[];
 }
 
 export const programming: SkillGroup = {
-  title: 'Programming languages',
+  title: { en: 'Programming languages', it: 'Linguaggi di programmazione' },
   animated: true,
   skills: [
     { name: 'C++', icon: 'devicon-cplusplus-plain', level: 88 },
@@ -34,7 +36,7 @@ export const programming: SkillGroup = {
 };
 
 export const operatingSystems: SkillGroup = {
-  title: 'Operating Systems',
+  title: { en: 'Operating Systems', it: 'Sistemi operativi' },
   skills: [
     { name: 'Windows', icon: 'fa-brands fa-windows', level: 95 },
     { name: 'Linux', icon: 'fa-brands fa-linux', level: 85 },
@@ -43,18 +45,18 @@ export const operatingSystems: SkillGroup = {
 };
 
 export const languages: SkillGroup = {
-  title: 'Languages',
+  title: { en: 'Languages', it: 'Lingue' },
   skills: [
-    { name: 'Italian', note: 'native language', level: 100 },
-    { name: 'English', level: 85 },
-    { name: 'Spanish', level: 55 },
-    { name: 'German', level: 25 },
+    { name: { en: 'Italian', it: 'Italiano' }, note: { en: 'native language', it: 'madrelingua' }, level: 100 },
+    { name: { en: 'English', it: 'Inglese' }, level: 85 },
+    { name: { en: 'Spanish', it: 'Spagnolo' }, level: 55 },
+    { name: { en: 'German', it: 'Tedesco' }, level: 25 },
   ],
 };
 
 /** card "Other": due colonne di tecnologie senza barra */
-export const other: { title: string; columns: Skill[][] } = {
-  title: 'Other',
+export const other: { title: Localized; columns: Skill[][] } = {
+  title: { en: 'Other', it: 'Altro' },
   columns: [
     [
       { name: 'OpenCV & 3D', icon: 'devicon-opencv-plain' },

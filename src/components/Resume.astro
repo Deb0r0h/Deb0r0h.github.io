@@ -2,25 +2,29 @@
 import SectionHead from './SectionHead.astro';
 import { education, experience } from '../data/resume';
 import { site } from '../data/site';
+import { toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const groups = [
   {
-    title: 'Experience',
+    title: t.experience,
     items: experience.map((e) => ({
       period: e.period,
-      title: e.title,
+      title: e.title[lang],
       company: e.company,
-      sub: e.place,
-      points: e.points,
+      sub: e.place?.[lang],
+      points: e.points[lang],
     })),
   },
   {
-    title: 'Education',
+    title: t.education,
     items: education.map((e) => ({
       period: e.period,
-      title: e.title,
+      title: e.title[lang],
       company: undefined,
-      sub: [e.subtitle, e.place].filter(Boolean).join(' · '),
+      sub: [e.subtitle?.[lang], e.place[lang]].filter(Boolean).join(' · '),
       points: [] as string[],
     })),
   },
@@ -29,15 +33,11 @@ const groups = [
 
 <section class="section" id="resume">
   <div class="wrap section-grid">
-    <SectionHead index={2} title="Resume" />
+    <SectionHead index={2} title={t.resume} />
     <div class="section-body">
-      <p class="section-intro">
-        Bachelor's and master's in Computer Engineering, the second in Artificial Intelligence &amp; Robotics. Along
-        the way I specialized in <strong>autonomous and industrial robots</strong>, <strong>computer vision</strong> and{' '}
-        <strong>natural language processing</strong>. Today I'm a software engineer at PLANK.
-      </p>
+      <p class="section-intro" set:html={t.resumeIntro} />
       <div class="resume-cv">
-        <a class="btn" href={site.cvPath} target="_blank" rel="noopener">Download CV <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={site.cvPath[lang]} target="_blank" rel="noopener">{t.downloadCv} <span aria-hidden="true">↗</span></a>
       </div>
 
       {
@@ -47,14 +47,14 @@ const groups = [
             <ol>
               {g.items.map((item) => (
                 <li class="timeline-row">
-                  <span class="timeline-period mono">{item.period.replace('-', ' – ')}</span>
+                  <span class="timeline-period mono">{item.period.replace('-', ' – ').replace('ongoing', t.ongoing)}</span>
                   <div class="timeline-main">
                     <h4>
                       {item.title}
                       {item.company && (
                         <>
                           {' '}
-                          <span class="at">at</span>{' '}
+                          <span class="at">{t.at}</span>{' '}
                           <a href={item.company.url} target="_blank" rel="noopener noreferrer">
                             {item.company.name}
                           </a>

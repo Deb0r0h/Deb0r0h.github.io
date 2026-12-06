@@ -4,10 +4,13 @@ interface Props {
   level: number;
 }
 
+import { toLang, useTranslations } from '../i18n';
+
 const { level } = Astro.props;
+const t = useTranslations(toLang(Astro.currentLocale));
 const filled = Math.round(level / 10);
 ---
 
-<span class="meter" role="meter" aria-valuenow={level} aria-valuemin="0" aria-valuemax="100" aria-label={`${level} out of 100`}>
+<span class="meter" role="meter" aria-valuenow={level} aria-valuemin="0" aria-valuemax="100" aria-label={`${level} ${t.outOf} 100`}>
   {Array.from({ length: 10 }, (_, i) => <span class:list={['tick', { on: i < filled }]} style={`--i:${i}`} />)}
 </span>
