@@ -192,7 +192,7 @@ export function initTerminal(): void {
         print('');
         print(
           (wide ? '                   ' : '') +
-            ['#ff5f57', '#febc2e', '#28c840', '#7b8cff', '#89dceb', '#f5c2e7']
+            ['#ff5f57', '#febc2e', '#28c840', '#8db4dc', '#89dceb', '#f5c2e7']
               .map((c) => '<span style="color:' + c + '">███</span>')
               .join(''),
         );

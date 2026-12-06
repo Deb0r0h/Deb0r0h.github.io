@@ -1,0 +1,49 @@
+---
+import type { SkillGroup } from '../data/skills';
+
+interface Props {
+  group: SkillGroup;
+  class?: string;
+}
+
+const { group, class: className } = Astro.props;
+---
+
+<div class:list={['card', className, 'bg-light my-2']}>
+  <div class="card-header">
+    <div class="pull-left">
+      <h4 class="mt-2">{group.title}</h4>
+      <div class="line mb-0"></div>
+    </div>
+  </div>
+  <div class="card-body pb-2">
+    {
+      group.skills.map((skill) => (
+        <>
+          <h5>
+            {skill.icon && <i class={`icon-cod px-1 ${skill.icon}`} />}
+            {skill.icon ? ` ${skill.name}` : skill.name}
+            {skill.note && (
+              <>
+                {' '}
+                <span class="txn text-muted">&nbsp; &nbsp; {skill.note}</span>
+              </>
+            )}
+          </h5>
+          {skill.level !== undefined && (
+            <div class="progress mb-3">
+              <div
+                class="progress-bar custom-color-bar"
+                role="progressbar"
+                style={`width: ${group.animated ? 0 : skill.level}%`}
+                aria-valuenow={skill.level}
+                aria-valuemin="0"
+                aria-valuemax="100"
+              />
+            </div>
+          )}
+        </>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<section class="altre-sezione mb-5" id={id}>
+  <div style="visibility: hidden;">Space</div>
+</section>
