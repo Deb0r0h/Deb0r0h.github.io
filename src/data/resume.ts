@@ -49,7 +49,7 @@ export const experience: Experience[] = [
   },
   {
     title: { en: 'Freelance developer', it: 'Sviluppatore freelance' },
-    period: '2022-2025',
+    period: '2022-ongoing',
     points: {
       en: ['Software development for individuals and associations'],
       it: ['Sviluppo software per privati e associazioni'],
@@ -68,8 +68,8 @@ export const experience: Experience[] = [
     },
   },
   {
-    title: { en: 'Private Tutoring', it: 'Ripetizioni private' },
-    period: '2020-ongoing',
+    title: { en: 'Private Tutoring', it: 'Lezioni private' },
+    period: '2020-2025',
     points: {
       en: ['Lessons in computer science and programming', 'Math and physics tutoring'],
       it: ['Lezioni di informatica e programmazione', 'Ripetizioni di matematica e fisica'],

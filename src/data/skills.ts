@@ -29,7 +29,6 @@ export const programming: SkillGroup = {
     { name: 'SQL', icon: 'fa-solid fa-database', level: 65 },
     { name: 'C#', icon: 'devicon-csharp-plain', level: 60 },
     { name: 'Javascript - Typescript', icon: 'fa-brands fa-js', level: 70 },
-    { name: 'Kotlin', icon: 'devicon-kotlin-plain', level: 55 },
     { name: 'React', icon: 'devicon-react-original', level: 65 },
     { name: 'PHP', icon: 'devicon-php-plain', level: 70 },
   ],
@@ -69,7 +68,6 @@ export const other: { title: Localized; columns: Skill[][] } = {
     ],
     [
       { name: 'Android', icon: 'devicon-android-plain' },
-      { name: 'Flutter', icon: 'devicon-flutter-plain' },
       { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap' },
       { name: 'HTML5', icon: 'fa-brands fa-html5' },
       { name: 'CSS3', icon: 'fa-brands fa-css3-alt' },
