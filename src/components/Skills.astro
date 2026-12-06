@@ -1,0 +1,58 @@
+---
+import SkillCard from './SkillCard.astro';
+import Terminal from './Terminal.astro';
+import { programming, operatingSystems, languages, other } from '../data/skills';
+---
+
+<section class="section Res pb-5 pt-5" id="skills">
+  <div class="container pb-5">
+    <h2 class="mb-4">Skills</h2>
+    <div class="row">
+      <div class="col-md-6 col-lg-4 colonna">
+        <SkillCard group={programming} class="under" />
+      </div>
+      <div class="col-lg-4 colonna">
+        <SkillCard group={operatingSystems} />
+        <SkillCard group={languages} />
+      </div>
+      <div class="col-lg-4 colonna">
+        <div class="card bg-light my-2">
+          <div class="card-header">
+            <div class="pull-left">
+              <h4 class="mt-2">{other.title}</h4>
+              <div class="line mb-0"></div>
+            </div>
+          </div>
+          <div class="card-body pb-2">
+            <div class="row">
+              {
+                other.columns.map((column) => (
+                  <div class="col-6">
+                    {column.map((skill) => (
+                      <h5>
+                        {skill.emoji ? (
+                          <i class="icon-cod px-1">{skill.emoji}</i>
+                        ) : (
+                          <i class={`icon-cod px-1 ${skill.icon}`} />
+                        )}
+                        {skill.name}
+                      </h5>
+                    ))}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Terminal />
+  </div>
+</section>
+
+<script>
+  import { initProgressBars } from '../scripts/progress';
+
+  initProgressBars();
+</script>

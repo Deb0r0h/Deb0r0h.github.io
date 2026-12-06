@@ -1,1 +1,13 @@
 .DS_Store
+
+# dipendenze e build
+node_modules/
+dist/
+.astro/
+
+# log
+npm-debug.log*
+
+# variabili d'ambiente
+.env
+.env.*
