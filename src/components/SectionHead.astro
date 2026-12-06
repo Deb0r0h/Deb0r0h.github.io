@@ -1,0 +1,14 @@
+---
+// colonna sinistra delle sezioni: numero + titolo
+interface Props {
+  index: number;
+  title: string;
+}
+
+const { index, title } = Astro.props;
+---
+
+<header class="section-head">
+  <span class="section-index mono">{String(index).padStart(2, '0')}</span>
+  <h2>{title}</h2>
+</header>

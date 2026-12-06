@@ -1,19 +1,24 @@
 ---
-import 'bootstrap/dist/css/bootstrap.min.css';
 import '../styles/style.css';
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Gabriel Taormina, software engineer in Venice. Computer vision, robotics, 3D reconstruction and the web.',
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d0e10" />
     <link rel="icon" href="/img/coding.png" type="image/png" />
     <title>{title}</title>
 
@@ -21,7 +26,7 @@ const { title } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Rubik:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link
       rel="stylesheet"
@@ -29,9 +34,17 @@ const { title } = Astro.props;
       integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59"
       crossorigin="anonymous"
     />
+    {
+      import.meta.env.DEV && (
+        <script is:inline>
+          {`const p = localStorage.getItem('dev-palette'); if (p) document.documentElement.dataset.palette = p;`}
+        </script>
+      )
+    }
     <script is:inline src="https://kit.fontawesome.com/c81fa2e0d0.js" crossorigin="anonymous"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
   </body>
 </html>

@@ -2,25 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Spacer from '../components/Spacer.astro';
 import About from '../components/About.astro';
 import Resume from '../components/Resume.astro';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import PalettePicker from '../components/PalettePicker.astro';
 import { site } from '../data/site';
 ---
 
-<Layout title={site.name}>
+<Layout title={`${site.name} · ${site.role}`}>
   <Header />
-  <Hero />
-  <Spacer id="spi" />
-  <About />
-  <Spacer id="sp" />
-  <Resume />
-  <Projects />
-  <Skills />
-  <Contact />
+  <main id="main">
+    <Hero />
+    <About />
+    <Resume />
+    <Projects />
+    <Skills />
+    <Contact />
+  </main>
   <Footer />
+  {import.meta.env.DEV && <PalettePicker />}
 </Layout>

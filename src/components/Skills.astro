@@ -1,58 +1,91 @@
 ---
-import SkillCard from './SkillCard.astro';
+import SectionHead from './SectionHead.astro';
 import Terminal from './Terminal.astro';
+import Meter from './Meter.astro';
 import { programming, operatingSystems, languages, other } from '../data/skills';
+
+const tools = other.columns.flat();
 ---
 
-<section class="section Res pb-5 pt-5" id="skills">
-  <div class="container pb-5">
-    <h2 class="mb-4">Skills</h2>
-    <div class="row">
-      <div class="col-md-6 col-lg-4 colonna">
-        <SkillCard group={programming} class="under" />
-      </div>
-      <div class="col-lg-4 colonna">
-        <SkillCard group={operatingSystems} />
-        <SkillCard group={languages} />
-      </div>
-      <div class="col-lg-4 colonna">
-        <div class="card bg-light my-2">
-          <div class="card-header">
-            <div class="pull-left">
-              <h4 class="mt-2">{other.title}</h4>
-              <div class="line mb-0"></div>
-            </div>
-          </div>
-          <div class="card-body pb-2">
-            <div class="row">
-              {
-                other.columns.map((column) => (
-                  <div class="col-6">
-                    {column.map((skill) => (
-                      <h5>
-                        {skill.emoji ? (
-                          <i class="icon-cod px-1">{skill.emoji}</i>
-                        ) : (
-                          <i class={`icon-cod px-1 ${skill.icon}`} />
-                        )}
-                        {skill.name}
-                      </h5>
-                    ))}
-                  </div>
-                ))
-              }
-            </div>
-          </div>
+<section class="section" id="skills">
+  <div class="wrap section-grid">
+    <SectionHead index={4} title="Skills" />
+    <div class="section-body">
+      <div class="skills">
+        <div class="skill-block skill-block-wide">
+          <h3 class="skill-title mono">{programming.title}</h3>
+          <ul class="meters">
+            {
+              programming.skills.map((s) => (
+                <li>
+                  <span class="meter-name">
+                    {s.icon && <i class={s.icon} aria-hidden="true" />}
+                    {s.name}
+                  </span>
+                  <Meter level={s.level ?? 0} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="skill-block">
+          <h3 class="skill-title mono">{languages.title}</h3>
+          <ul class="meters">
+            {
+              languages.skills.map((s) => (
+                <li>
+                  <span class="meter-name">
+                    {s.name}
+                    {s.note && <span class="meter-note">{s.note}</span>}
+                  </span>
+                  <Meter level={s.level ?? 0} />
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3 class="skill-title mono">{operatingSystems.title}</h3>
+          <ul class="tags tags-lg mono">
+            {
+              operatingSystems.skills.map((s) => (
+                <li>
+                  {s.icon && <i class={s.icon} aria-hidden="true" />}
+                  {s.name}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="skill-block">
+          <h3 class="skill-title mono">Tools &amp; frameworks</h3>
+          <ul class="tags tags-lg mono">
+            {
+              tools.map((s) => (
+                <li>
+                  {s.icon && <i class={s.icon} aria-hidden="true" />}
+                  {s.name}
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </div>
-    </div>
 
-    <Terminal />
+      <div class="terminal-wrap">
+        <p class="terminal-caption mono">
+          <span>fig. 2 · a terminal that works</span>
+          <span>type <kbd>help</kbd></span>
+        </p>
+        <Terminal />
+      </div>
+    </div>
   </div>
 </section>
 
 <script>
-  import { initProgressBars } from '../scripts/progress';
+  import { initMeters } from '../scripts/meters';
 
-  initProgressBars();
+  initMeters();
 </script>

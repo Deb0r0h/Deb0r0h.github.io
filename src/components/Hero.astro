@@ -2,46 +2,42 @@
 import { site } from '../data/site';
 ---
 
-<section class="home_banner_area" id="home">
-  <div class="banner_inner">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-7">
-          <div class="banner_content">
-            <h3 class="text-uppercase">Hello</h3>
-            <h1 class="text-uppercase">I'm {site.name}</h1>
-            <h5 class="text-uppercase" id="engineering">Computer <span id="typed-engineering"></span></h5>
-            {/* su mobile il bottone è sotto il testo di About */}
-            <div class="d-none d-md-flex align-items-center">
-              <a class="primary_btn tr-bg" href={site.cvPath} target="_blank" rel="noopener" id="getCVBtn">
-                <span>Get CV</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="home_right_img">
-            <img
-              class="imgres"
-              src="/img/codeboy.webp"
-              width="800"
-              height="800"
-              alt="Illustration of a developer at a computer"
-            />
-          </div>
-        </div>
+<section class="hero" aria-label="Intro">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">
+        <span>{site.role}</span>
+        <span aria-hidden="true">/</span>
+        <span>{site.location}</span>
+      </p>
+      <h1 class="hero-name">
+        <span>Gabriel</span>
+        <span>Taormina</span>
+      </h1>
+      <p class="hero-lead">
+        I build web and mobile software at <a href="https://www.plank.global/public/" target="_blank" rel="noopener"
+          >PLANK</a
+        >. Before that, I studied how robots move and how machines see: MSc in Computer Engineering, AI &amp; Robotics
+        at the University of Padua.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href={site.cvPath} target="_blank" rel="noopener">Download CV <span aria-hidden="true">↗</span></a>
+        <a class="link-arrow" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
       </div>
     </div>
+
+    <figure class="hero-figure">
+      <canvas class="splat-canvas" id="splat" aria-hidden="true"></canvas>
+      <figcaption class="mono">
+        <span>fig. 1 · my initials as <span data-splat-count>2,000</span> 3D gaussians<span class="splat-hint"> · drag to rotate</span></span>
+        <span class="splat-status" data-splat-iter>iter 0 / 30,000</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <script>
-  import Typed from 'typed.js';
+  import { initSplat } from '../scripts/splat';
 
-  new Typed('#typed-engineering', {
-    strings: ['Engineer'],
-    typeSpeed: 80,
-    backSpeed: 60,
-    loop: true,
-  });
+  initSplat();
 </script>

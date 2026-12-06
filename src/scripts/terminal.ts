@@ -2,6 +2,7 @@
 
 import { contacts } from '../data/contacts';
 import { site } from '../data/site';
+import { programming, languages, operatingSystems, other } from '../data/skills';
 
 /** token del comando (o della demo) in esecuzione: serve a interromperlo con Ctrl+C */
 interface Token {
@@ -192,7 +193,7 @@ export function initTerminal(): void {
         print('');
         print(
           (wide ? '                   ' : '') +
-            ['#ff5f57', '#febc2e', '#28c840', '#8db4dc', '#89dceb', '#f5c2e7']
+            ['#ff5f57', '#febc2e', '#28c840', '#ff6a3d', '#89dceb', '#f5c2e7']
               .map((c) => '<span style="color:' + c + '">███</span>')
               .join(''),
         );
@@ -200,33 +201,23 @@ export function initTerminal(): void {
     },
 
     skills: {
-      desc: 'the skill cards above, in ASCII',
+      desc: 'my skills, in ASCII',
       async run(_args, tk) {
-        const cards = document.querySelectorAll('#skills .card');
-        for (const card of cards) {
-          const title = card.querySelector('.card-header h4');
+        const groups = [programming, languages, operatingSystems, { title: 'Tools & frameworks', skills: other.columns.flat() }];
+        for (const g of groups) {
           print('');
-          print('<span class="t-bold t-accent"># ' + esc(title ? title.textContent!.trim() : '') + '</span>');
-          const bars = card.querySelectorAll('.progress-bar');
-          if (!bars.length) {
-            const names = Array.from(card.querySelectorAll('h5')).map((h) => h.textContent!.trim());
-            print(esc(names.join(' · ')));
+          print('<span class="t-bold t-accent"># ' + esc(g.title) + '</span>');
+          if (!g.skills.some((s) => s.level !== undefined) || g === operatingSystems) {
+            print(esc(g.skills.map((s) => s.name).join(' · ')));
             continue;
           }
-          for (const b of bars) {
-            const h5 = b.closest('.progress')?.previousElementSibling;
-            let name = '';
-            if (h5) {
-              const clone = h5.cloneNode(true) as HTMLElement;
-              clone.querySelectorAll('.txn').forEach((n) => n.remove());
-              name = clone.textContent!.replace(/\s+/g, ' ').trim();
-            }
-            const value = Number(b.getAttribute('aria-valuenow'));
+          for (const s of g.skills) {
+            const value = s.level ?? 0;
             const line = print('');
             await frames(tk, 11, 18, (i) => {
               const p = Math.round((value * i) / 10);
               line.innerHTML =
-                esc(name.slice(0, 20).padEnd(21)) + '<span class="t-accent">' + bar(p, 20) + '</span> ' + p + '%';
+                esc(s.name.slice(0, 20).padEnd(21)) + '<span class="t-accent">' + bar(p, 20) + '</span> ' + p + '%';
             });
           }
         }
@@ -489,7 +480,7 @@ export function initTerminal(): void {
           print('  ' + c.key.padEnd(8) + (c.key.length >= 8 ? ' ' : '') + link(c.href, c.handle, c.external));
         }
         await sleep(1200, tk);
-        document.getElementById('contatto')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        document.getElementById('contact')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
       },
     },
 

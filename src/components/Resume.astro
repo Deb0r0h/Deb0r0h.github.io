@@ -1,38 +1,77 @@
 ---
-import ResumeItem from './ResumeItem.astro';
+import SectionHead from './SectionHead.astro';
 import { education, experience } from '../data/resume';
+
+const groups = [
+  {
+    title: 'Experience',
+    items: experience.map((e) => ({
+      period: e.period,
+      title: e.title,
+      company: e.company,
+      sub: e.place,
+      points: e.points,
+    })),
+  },
+  {
+    title: 'Education',
+    items: education.map((e) => ({
+      period: e.period,
+      title: e.title,
+      company: undefined,
+      sub: [e.subtitle, e.place].filter(Boolean).join(' · '),
+      points: [] as string[],
+    })),
+  },
+];
 ---
 
-<section class="resume" id="resume">
-  <div class="container">
-    <div class="section-title">
-      <h1>Resume</h1>
-      <p>
-        <em>
-          Always passionate about computer science and programming, I hold a bachelor's degree in Computer Engineering
-          and a master's degree in Computer Engineering - Artificial Intelligence &amp; Robotics. Through my course of
-          study, I specialized in the <strong>programming of autonomous and industrial robots</strong>,{' '}
-          <strong>computer vision</strong>, and <strong>natural language processing</strong>. Currently, I work as a
-          Software Engineer at Plank Global
-        </em>
+<section class="section" id="resume">
+  <div class="wrap section-grid">
+    <SectionHead index={2} title="Resume" />
+    <div class="section-body">
+      <p class="section-intro">
+        Bachelor's and master's in Computer Engineering, the second in Artificial Intelligence &amp; Robotics. Along
+        the way I specialized in <strong>autonomous and industrial robots</strong>, <strong>computer vision</strong> and{' '}
+        <strong>natural language processing</strong>. Today I'm a software engineer at PLANK.
       </p>
-    </div>
-    <div class="row">
-      <div class="col-lg-6">
-        <h3 class="resume-title">Education</h3>
-        {education.map((item) => <ResumeItem {...item} />)}
-      </div>
 
-      <div class="col-lg-6">
-        <h3 class="resume-title">Professional Experience</h3>
-        {experience.map((item) => <ResumeItem {...item} />)}
-      </div>
+      {
+        groups.map((g) => (
+          <div class="timeline">
+            <h3 class="timeline-title mono">{g.title}</h3>
+            <ol>
+              {g.items.map((item) => (
+                <li class="timeline-row">
+                  <span class="timeline-period mono">{item.period.replace('-', ' – ')}</span>
+                  <div class="timeline-main">
+                    <h4>
+                      {item.title}
+                      {item.company && (
+                        <>
+                          {' '}
+                          <span class="at">at</span>{' '}
+                          <a href={item.company.url} target="_blank" rel="noopener noreferrer">
+                            {item.company.name}
+                          </a>
+                        </>
+                      )}
+                    </h4>
+                    {item.sub && <p class="timeline-sub">{item.sub}</p>}
+                  </div>
+                  {item.points.length > 0 && (
+                    <ul class="timeline-points">
+                      {item.points.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
-
-<script>
-  import { initTimeline } from '../scripts/timeline';
-
-  initTimeline();
-</script>

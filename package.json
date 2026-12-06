@@ -14,9 +14,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "bootstrap": "^4.6.2",
-    "typed.js": "^3.0.0"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

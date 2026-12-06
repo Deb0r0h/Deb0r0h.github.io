@@ -1,4 +1,5 @@
 ---
+import SectionHead from './SectionHead.astro';
 import { projects } from '../data/projects';
 
 const dev = import.meta.env.DEV;
@@ -6,55 +7,56 @@ const dev = import.meta.env.DEV;
 const visible = projects.filter((p) => dev || !p.draft);
 ---
 
-<section class="projects_section" id="projects">
-  <div class="container">
-    <div class="section-title">
-      <h1>Projects</h1>
-    </div>
-    <div class="row">
-      {
-        visible.map((p) => (
-          <div class="col-md-6 col-lg-4 d-flex">
-            <article class:list={['card project-card bg-light my-2', { 'project-draft': p.draft }]}>
-              {p.image ? (
-                <img class="card-img-top project-img" src={p.image.src} alt={p.image.alt} loading="lazy" />
-              ) : (
-                dev &&
-                p.imageTodo && (
-                  <div class="card-img-top project-img project-img-todo">
-                    <span>TODO: {p.imageTodo}</span>
-                  </div>
-                )
-              )}
-              <div class="card-body">
-                <span class="project-period">{p.period}</span>
-                {p.draft && <span class="project-draft-tag">draft, dev only</span>}
-                <h4 class="mt-3">{p.title}</h4>
-                <p class="project-context">
-                  <em>{p.context}</em>
-                </p>
-                <p class="mb-3">{p.description}</p>
-                {p.tags.length > 0 && (
-                  <ul class="project-tags list-unstyled">
-                    {p.tags.map((t) => (
-                      <li>{t}</li>
-                    ))}
-                  </ul>
+<section class="section" id="projects">
+  <div class="wrap section-grid">
+    <SectionHead index={3} title="Projects" />
+    <div class="section-body">
+      <ol class="projects">
+        {
+          visible.map((p, i) => {
+            const hasMedia = Boolean(p.image) || (dev && Boolean(p.imageTodo));
+            return (
+              <li class:list={['project', { 'project-draft': p.draft, 'project-no-media': !hasMedia }]}>
+                {p.image ? (
+                  <img class="project-media" src={p.image.src} alt={p.image.alt} loading="lazy" />
+                ) : (
+                  hasMedia && (
+                    <div class="project-media project-media-todo mono">
+                      <span>TODO: {p.imageTodo}</span>
+                    </div>
+                  )
                 )}
-                {p.links && (
-                  <div class="project-links">
-                    {p.links.map((l) => (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer">
-                        <i class={l.icon} aria-hidden="true" /> {l.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          </div>
-        ))
-      }
+                <div class="project-text">
+                  <p class="project-meta mono">
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    <span>{p.period}</span>
+                    {p.draft && <span class="project-draft-tag">draft · dev only</span>}
+                  </p>
+                  <h3>{p.title}</h3>
+                  <p class="project-context">{p.context}</p>
+                  <p class="project-desc">{p.description}</p>
+                  {p.tags.length > 0 && (
+                    <ul class="tags mono">
+                      {p.tags.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {p.links && (
+                    <p class="project-links">
+                      {p.links.map((l) => (
+                        <a class="link-arrow" href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
     </div>
   </div>
 </section>

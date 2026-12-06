@@ -1,0 +1,57 @@
+---
+// Selettore di palette: incluso solo con `npm run dev`, non finisce nella build.
+// I colori di ogni palette sono in src/styles/style.css ([data-palette='…']).
+const palettes = [
+  { id: '', name: 'Arancio', colors: ['#0d0e10', '#ecebe6', '#ff6a3d'] },
+  { id: 'lime', name: 'Lime', colors: ['#0e0f0c', '#ecefe4', '#c8f031'] },
+  { id: 'cobalto', name: 'Cobalto', colors: ['#0b0d12', '#e9ebf0', '#4c7dff'] },
+  { id: 'ambra', name: 'Ambra', colors: ['#100e0b', '#f0ebe1', '#ffb020'] },
+  { id: 'salvia', name: 'Salvia', colors: ['#0f1211', '#e8ede9', '#7fd1a3'] },
+  { id: 'carta-rosso', name: 'Carta + rosso', colors: ['#f1efe9', '#151412', '#e0412b'] },
+  { id: 'carta-inchiostro', name: 'Carta + inchiostro', colors: ['#f3f3f0', '#10151c', '#1f4e79'] },
+  { id: 'bianca', name: 'Bianca', colors: ['#ffffff', '#0a0a0a', '#767676'] },
+  { id: 'bordeaux', name: 'Bordeaux', colors: ['#f4efe8', '#1a1214', '#7a1f2b'] },
+  { id: 'bordeaux-scuro', name: 'Bordeaux scuro', colors: ['#170b0e', '#f3e6e0', '#e05a6a'] },
+];
+---
+
+<div class="palette-picker" role="group" aria-label="Palette (dev only)">
+  <button class="palette-toggle" type="button" aria-expanded="true">palette · dev only ▾</button>
+  {
+    palettes.map((p) => (
+      <button type="button" data-palette-id={p.id} aria-pressed="false">
+        <span class="palette-swatch" aria-hidden="true">
+          {p.colors.map((c) => (
+            <span style={`background:${c}`} />
+          ))}
+        </span>
+        {p.name}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const KEY = 'dev-palette';
+  const root = document.documentElement;
+  const picker = document.querySelector<HTMLElement>('.palette-picker')!;
+  const buttons = Array.from(picker.querySelectorAll<HTMLButtonElement>('[data-palette-id]'));
+  const toggle = picker.querySelector<HTMLButtonElement>('.palette-toggle')!;
+
+  function apply(id: string): void {
+    if (id) root.dataset.palette = id;
+    else delete root.dataset.palette;
+    localStorage.setItem(KEY, id);
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.paletteId === id)));
+    document.dispatchEvent(new Event('palettechange'));
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.paletteId ?? '')));
+  toggle.addEventListener('click', () => {
+    const collapsed = picker.classList.toggle('is-collapsed');
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.textContent = collapsed ? 'palette ▸' : 'palette · dev only ▾';
+  });
+
+  apply(localStorage.getItem(KEY) ?? '');
+</script>
