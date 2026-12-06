@@ -541,3 +541,114 @@ h5 {
   box-shadow: -8px 15px 7px 7px rgba(16, 16, 16, 0.13); }
 
 
+
+/* ====================== terminal ====================== */
+.terminal {
+  margin-top: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: -8px 15px 7px 7px rgba(16, 16, 16, 0.13); }
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #2a2a3c; }
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%; }
+
+.dot-red { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green { background: #28c840; }
+
+.terminal-title {
+  flex: 1;
+  margin-right: 52px; /* bilancia i tre pallini */
+  text-align: center;
+  font-size: 13px;
+  color: #9399b2; }
+
+.terminal-body {
+  position: relative;
+  height: 380px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  cursor: text; }
+
+.terminal .t-line,
+.terminal .t-pre {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  word-break: break-word; }
+
+.terminal .t-pre {
+  white-space: pre;
+  overflow: hidden; }
+
+.terminal a {
+  color: #89dceb;
+  text-decoration: underline; }
+
+.terminal-line {
+  display: flex;
+  margin: 0; }
+
+.terminal-prompt {
+  white-space: pre; }
+
+.terminal-line input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: #7b8cff; }
+
+/* mentre un comando gira il prompt sparisce ma l'input resta focusabile (per Ctrl+C) */
+.terminal-line.is-busy {
+  position: absolute;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none; }
+
+.t-user, .t-accent { color: #7b8cff; }
+.t-path { color: #89dceb; }
+.t-green { color: #a6e3a1; }
+.t-yellow { color: #f9e2af; }
+.t-err { color: #f38ba8; }
+.t-dim { color: #7f849c; }
+.t-bold { font-weight: 700; }
+
+.t-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #cdd6f4;
+  animation: t-blink 1s steps(1) infinite; }
+
+@keyframes t-blink { 50% { opacity: 0; } }
+
+@media (max-width: 575px) {
+  .terminal { font-size: 12px; }
+  .terminal-body { height: 320px; padding: 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-cursor { animation: none; } }
