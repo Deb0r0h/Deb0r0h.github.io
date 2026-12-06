@@ -467,6 +467,75 @@ h5 {
   padding-top: 60px;
   padding-bottom: 60px; }
 
+.contact-list li {
+  margin-bottom: 20px; }
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  color: #777777; }
+
+.contact-link > span {
+  min-width: 0; }
+
+.contact-link-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  color: #4458dc;
+  border: 2px solid #4458dc;
+  border-radius: 50%;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
+
+.contact-link-name {
+  display: block;
+  font: 500 18px "Rubik", sans-serif;
+  color: #000000;
+  transition: color 0.3s ease-in-out; }
+
+/* inline così la sottolineatura (che si allarga da sinistra) segue il testo */
+.contact-link-handle {
+  display: inline;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#4458dc, #4458dc) no-repeat left bottom / 0 2px;
+  transition: background-size 0.3s ease, color 0.3s ease; }
+
+.contact-link:hover .contact-link-icon,
+.contact-link:focus-visible .contact-link-icon {
+  color: #ffffff;
+  background-color: #4458dc;
+  transform: translateY(-4px);
+  box-shadow: 0px 10px 30px rgba(118, 85, 225, 0.3); }
+
+.contact-link:hover .contact-link-name,
+.contact-link:focus-visible .contact-link-name,
+.contact-link:hover .contact-link-handle,
+.contact-link:focus-visible .contact-link-handle {
+  color: #4458dc; }
+
+.contact-link:hover .contact-link-handle,
+.contact-link:focus-visible .contact-link-handle {
+  background-size: 100% 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-link-icon,
+  .contact-link-handle {
+    transition: none; }
+  .contact-link:hover .contact-link-icon,
+  .contact-link:focus-visible .contact-link-icon {
+    transform: none; } }
+
+.contact-link:focus-visible {
+  outline: 3px solid rgba(68, 88, 220, 0.45);
+  outline-offset: 4px;
+  border-radius: 4px; }
+
 .card {
   border-radius: 12px;
   box-shadow: -8px 15px 7px 7px rgba(16, 16, 16, 0.13); }
