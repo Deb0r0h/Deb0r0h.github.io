@@ -7,7 +7,7 @@ export const site = {
   roles: ['Software engineer', 'AI engineer', 'Robotics engineer', 'Vision engineer', 'Full stack developer'],
   location: { en: 'Venice, IT', it: 'Venezia, IT' } satisfies Localized,
   /** CV da scaricare, uno per lingua */
-  cvPath: { en: '/pdf/CV_github.pdf', it: '/pdf/temp_ita.pdf' } satisfies Localized,
+  cvPath: { en: '/pdf/cv_eng.pdf', it: '/pdf/cv_ita.pdf' } satisfies Localized,
 };
 
 /** voci del menu: l'id è quello della sezione */
