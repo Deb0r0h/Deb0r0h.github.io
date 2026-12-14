@@ -15,7 +15,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.4.14"
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "astro": "^7.4.14",
+    "devicon": "^2.18.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

@@ -15,7 +15,7 @@
   --accent-ink: #ffffff; /* testo sopra l'accento */
   --term-accent: #7da1ff; /* accento dentro il terminale, che resta sempre scuro */
 
-  --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --wrap: 1240px;
