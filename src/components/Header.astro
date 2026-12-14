@@ -2,13 +2,21 @@
 import { nav, site } from '../data/site';
 import { homePath, languages, toLang, useTranslations, type Lang } from '../i18n';
 
+interface Props {
+  /** percorso della sottopagina (es. `privacy/`); vuoto sulla home */
+  path?: string;
+}
+
+const { path = '' } = Astro.props;
 const lang = toLang(Astro.currentLocale);
 const t = useTranslations(lang);
+// sulle sottopagine le ancore puntano alla home della lingua
+const home = path ? homePath(lang) : '';
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label={`${site.name}, ${t.backToTop}`}>
+    <a class="brand" href={home || '#top'} aria-label={`${site.name}, ${t.backToTop}`}>
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
           <path d="M9 11l5 5-5 5" />
@@ -28,7 +36,7 @@ const t = useTranslations(lang);
         {
           nav.map((item, i) => (
             <li>
-              <a href={`#${item.id}`}>
+              <a href={`${home}#${item.id}`}>
                 <span class="nav-index">{String(i + 1).padStart(2, '0')}</span>
                 {item.label[lang]}
               </a>
@@ -42,7 +50,7 @@ const t = useTranslations(lang);
           (Object.keys(languages) as Lang[]).map((l) => (
             <li>
               <a
-                href={homePath(l)}
+                href={homePath(l) + path}
                 hreflang={l}
                 lang={l}
                 title={languages[l]}
