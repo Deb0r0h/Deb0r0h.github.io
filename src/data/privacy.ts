@@ -40,7 +40,7 @@ export const sections: PrivacySection[] = [
       en: [
         {
           list: [
-            '<strong>Browsing data.</strong> To deliver a web page, technical data is necessarily processed: IP address, date and time of the request, requested URL, browser and device information, referring page. The site is hosted on GitHub Pages (GitHub, Inc.) and served through Cloudflare, Inc. (DNS, CDN and security). Purpose: delivering the site and keeping it secure. Legal basis: legitimate interest (art. 6(1)(f) GDPR). I do not keep my own copy of these logs and I do not use them to identify or profile visitors; at most I see aggregated statistics (for example number of requests or countries) that do not identify anyone.',
+            '<strong>Browsing data.</strong> To deliver a web page, technical data is necessarily processed: IP address, date and time of the request, requested URL, browser and device information, referring page. The site is hosted on GitHub Pages (GitHub, Inc.) and served through Cloudflare, Inc. (DNS, CDN and security). Purpose: delivering the site and keeping it secure. Legal basis: legitimate interest (art. 6(1)(f) GDPR). I do not keep my own copy of these logs and I do not use them to identify or profile visitors; at most I see aggregated statistics that do not identify anyone.',
             '<strong>Emails.</strong> If you write to me, I process your email address, your name if you give it, and the content of your message, in order to reply. Legal basis: steps taken at your request before entering into a contract, such as a job or collaboration proposal (art. 6(1)(b)), or my legitimate interest in answering you (art. 6(1)(f)). Providing this data is optional, but without it I cannot reply. I keep the messages for as long as needed to handle your request, then delete them, unless a collaboration follows or the law requires otherwise.',
           ],
         },
@@ -49,7 +49,7 @@ export const sections: PrivacySection[] = [
       it: [
         {
           list: [
-            '<strong>Dati di navigazione.</strong> Per mostrarti una pagina web vengono necessariamente trattati dati tecnici: indirizzo IP, data e ora della richiesta, URL richiesto, informazioni su browser e dispositivo, pagina di provenienza. Il sito è ospitato su GitHub Pages (GitHub, Inc.) ed è servito tramite Cloudflare, Inc. (DNS, CDN e sicurezza). Finalità: erogare il sito e mantenerlo sicuro. Base giuridica: legittimo interesse (art. 6(1)(f) GDPR). Non conservo una copia di questi log e non li uso per identificare o profilare i visitatori; al massimo vedo statistiche aggregate (ad esempio numero di richieste o paesi di provenienza) che non identificano nessuno.',
+            '<strong>Dati di navigazione.</strong> Per mostrarti una pagina web vengono necessariamente trattati dati tecnici: indirizzo IP, data e ora della richiesta, URL richiesto, informazioni su browser e dispositivo, pagina di provenienza. Il sito è ospitato su GitHub Pages (GitHub, Inc.) ed è servito tramite Cloudflare, Inc. (DNS, CDN e sicurezza). Finalità: erogare il sito e mantenerlo sicuro. Base giuridica: legittimo interesse (art. 6(1)(f) GDPR). Non conservo una copia di questi log e non li uso per identificare o profilare i visitatori; al massimo vedo statistiche aggregate che non identificano nessuno.',
             '<strong>Email.</strong> Se mi scrivi, tratto il tuo indirizzo email, il tuo nome se lo indichi e il contenuto del messaggio, per risponderti. Base giuridica: misure precontrattuali adottate su tua richiesta, come una proposta di lavoro o collaborazione (art. 6(1)(b)), oppure il mio legittimo interesse a risponderti (art. 6(1)(f)). Fornire questi dati è facoltativo, ma senza non posso risponderti. Conservo i messaggi per il tempo necessario a gestire la richiesta, poi li cancello, salvo che segua una collaborazione o la legge imponga diversamente.',
           ],
         },
@@ -62,15 +62,15 @@ export const sections: PrivacySection[] = [
     title: { en: 'Cookies and similar technologies', it: 'Cookie e tecnologie simili' },
     body: {
       en: [
-        'This site does <strong>not</strong> use cookies or similar technologies (such as local storage) for analytics, profiling or advertising, nor to remember your preferences. The language, for example, is determined by the address of the page. Since there is nothing that requires consent, no cookie banner is shown.',
-        'Fonts and icons are served by this same site, so your browser does not contact Google Fonts or other third-party networks to display it.',
-        'Cloudflare may occasionally set strictly necessary technical cookies for security purposes (for example bot protection). These are not used for tracking and, under art. 122 of the Italian Privacy Code, do not require consent.',
+        'This site does <strong>not</strong> use cookies or similar technologies for analytics, profiling or advertising, nor to remember your preferences. The language, for example, is determined by the address of the page. Since there is nothing that requires consent, no cookie banner is shown.',
+        'Fonts and icons are served by this same site.',
+        'Cloudflare may occasionally set strictly necessary technical cookies for security purposes. These are not used for tracking and, under art. 122 of the Italian Privacy Code, do not require consent.',
         'If this ever changes, for example by adding analytics, this policy will be updated and your consent asked <em>before</em> anything is stored on your device.',
       ],
       it: [
-        'Questo sito <strong>non</strong> usa cookie né tecnologie simili (come il local storage) per analisi, profilazione o pubblicità, né per ricordare le tue preferenze. La lingua, ad esempio, è stabilita dall’indirizzo della pagina. Non essendoci nulla che richieda il consenso, non viene mostrato alcun banner sui cookie.',
-        'Font e icone sono serviti dallo stesso sito, quindi il tuo browser non contatta Google Fonts né altre reti di terze parti per visualizzarlo.',
-        'Cloudflare può occasionalmente impostare cookie tecnici strettamente necessari per la sicurezza (ad esempio la protezione dai bot). Non servono a tracciarti e, ai sensi dell’art. 122 del Codice Privacy, non richiedono consenso.',
+        'Questo sito <strong>non</strong> usa cookie né tecnologie simili per analisi, profilazione o pubblicità, né per ricordare le tue preferenze. La lingua, ad esempio, è stabilita dall’indirizzo della pagina. Non essendoci nulla che richieda il consenso, non viene mostrato alcun banner sui cookie.',
+        'Font e icone sono serviti dallo stesso sito.',
+        'Cloudflare può occasionalmente impostare cookie tecnici strettamente necessari per la sicurezza. Non servono a tracciarti e, ai sensi dell’art. 122 del Codice Privacy, non richiedono consenso.',
         'Se in futuro qualcosa cambiasse, ad esempio con l’aggiunta di strumenti di analisi, questa informativa verrà aggiornata e ti chiederò il consenso <em>prima</em> di salvare qualsiasi cosa sul tuo dispositivo.',
       ],
     },
@@ -98,40 +98,6 @@ export const sections: PrivacySection[] = [
       ],
       it: [
         'Il sito rimanda a siti di terzi come GitHub, LinkedIn e PLANK. Nulla viene caricato da loro finché non clicchi su un link; da quel momento valgono le rispettive informative e io non ne sono responsabile.',
-      ],
-    },
-  },
-  {
-    id: 'rights',
-    title: { en: 'Your rights', it: 'I tuoi diritti' },
-    body: {
-      en: [
-        'You may at any time ask me, at <a href="mailto:{email}">{email}</a>, to:',
-        {
-          list: [
-            'access your personal data and receive a copy (art. 15);',
-            'rectify inaccurate data (art. 16);',
-            'erase your data (art. 17);',
-            'restrict the processing (art. 18);',
-            'receive your data in a portable format (art. 20);',
-            'object to the processing based on legitimate interest (art. 21).',
-          ],
-        },
-        'I will reply within one month. If you believe your rights have not been respected, you can lodge a complaint with the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a> or with the supervisory authority of your country.',
-      ],
-      it: [
-        'In qualsiasi momento puoi chiedermi, scrivendo a <a href="mailto:{email}">{email}</a>, di:',
-        {
-          list: [
-            'accedere ai tuoi dati personali e riceverne copia (art. 15);',
-            'rettificare dati inesatti (art. 16);',
-            'cancellare i tuoi dati (art. 17);',
-            'limitare il trattamento (art. 18);',
-            'ricevere i tuoi dati in formato portabile (art. 20);',
-            'opporti al trattamento fondato sul legittimo interesse (art. 21).',
-          ],
-        },
-        'Ti risponderò entro un mese. Se ritieni che i tuoi diritti non siano stati rispettati, puoi proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a> o all’autorità di controllo del tuo paese.',
       ],
     },
   },
