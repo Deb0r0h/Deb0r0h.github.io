@@ -120,9 +120,10 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   transition: border-color 0.2s, color 0.2s;
 }
-.link-arrow span { transition: transform 0.2s; }
+.arrow-icon { flex: none; vertical-align: -0.125em; }
+.link-arrow .arrow-icon { align-self: center; transition: transform 0.2s; }
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
-.link-arrow:hover span { transform: translateX(3px); }
+.link-arrow:hover .arrow-icon { transform: translate(2px, -2px); }
 
 /* ---------------------------------------------------------------- header */
 
