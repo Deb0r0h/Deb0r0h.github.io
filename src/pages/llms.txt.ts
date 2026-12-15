@@ -48,7 +48,7 @@ export const GET: APIRoute = ({ site: base }) => {
           '',
           ...published.map(
             (p) =>
-              `- **${p.title}** (${p.period}, ${p.context.en}): ${p.description.en}${p.tags.length ? ` Tags: ${p.tags.join(', ')}.` : ''}`,
+              `- **${p.title}** (${p.context.en}): ${p.description.en}${p.tags.length ? ` Tags: ${p.tags.join(', ')}.` : ''}`,
           ),
           '',
         ]

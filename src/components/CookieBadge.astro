@@ -60,7 +60,7 @@ const t = useTranslations(lang);
       btn.setAttribute('aria-expanded', String(open));
     };
 
-    btn.addEventListener('click', () => setOpen(pop.hidden));
+    btn.addEventListener('click', () => setOpen(Boolean(pop.hidden)));
 
     eat.addEventListener('click', () => {
       btn.classList.add('is-eaten');
