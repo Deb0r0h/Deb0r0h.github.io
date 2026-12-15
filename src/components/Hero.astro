@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import { toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section class="hero" aria-label={t.intro}>
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+        <span>{site.location[lang]}</span>
+      </p>
+      <h1 class="hero-name">
+        <span>Gabriel</span>
+        <span>Taormina</span>
+      </h1>
+      <p class="hero-lead" set:html={t.heroLead} />
+    </div>
+
+    <figure class="hero-figure">
+      <canvas class="splat-canvas" id="splat" aria-hidden="true"></canvas>
+      <figcaption class="mono">
+        <span>{t.splatCaption} <span data-splat-count>2,000</span> {t.splatGaussians}<span class="splat-hint"> · {t.splatHint}</span></span>
+        <span class="splat-status" data-splat-iter>iter 0 / 30,000</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import { initSplat } from '../scripts/splat';
+
+  initSplat();
+</script>

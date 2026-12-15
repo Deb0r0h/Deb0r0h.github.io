@@ -1,0 +1,27 @@
+---
+import CookieBadge from './CookieBadge.astro';
+import { site } from '../data/site';
+import { homePath, toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner mono">
+    <div class="footer-left">
+      <a class="footer-legal" href={`${homePath(lang)}privacy/`}>{t.privacy}</a>
+      <CookieBadge />
+    </div>
+    <span>© <span id="copyright-year">{year}</span> {site.name}</span>
+    <a href="#top" aria-label={t.backToTop}>↑</a>
+  </div>
+</footer>
+
+<script>
+  // l'anno è calcolato in fase di build: lo aggiorniamo a runtime nel caso il sito non venga ricompilato
+  const year = document.getElementById('copyright-year');
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

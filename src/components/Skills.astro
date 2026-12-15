@@ -1,0 +1,94 @@
+---
+import SectionHead from './SectionHead.astro';
+import Terminal from './Terminal.astro';
+import Meter from './Meter.astro';
+import { programming, operatingSystems, languages, other } from '../data/skills';
+import { toLang, tr, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const tools = other.columns.flat();
+---
+
+<section class="section" id="skills">
+  <div class="wrap section-grid">
+    <SectionHead index={4} title={t.skills} />
+    <div class="section-body">
+      <div class="skills">
+        <div class="skill-block skill-block-wide">
+          <h3 class="skill-title mono">{programming.title[lang]}</h3>
+          <ul class="meters">
+            {
+              programming.skills.map((s) => (
+                <li>
+                  <span class="meter-name">
+                    {s.icon && <i class={s.icon} aria-hidden="true" />}
+                    {tr(s.name, lang)}
+                  </span>
+                  <Meter level={s.level ?? 0} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="skill-block">
+          <h3 class="skill-title mono">{languages.title[lang]}</h3>
+          <ul class="meters">
+            {
+              languages.skills.map((s) => (
+                <li>
+                  <span class="meter-name">
+                    {tr(s.name, lang)}
+                    {s.note && <span class="meter-note">{tr(s.note, lang)}</span>}
+                  </span>
+                  <Meter level={s.level ?? 0} />
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3 class="skill-title mono">{operatingSystems.title[lang]}</h3>
+          <ul class="tags tags-lg mono">
+            {
+              operatingSystems.skills.map((s) => (
+                <li>
+                  {s.icon && <i class={s.icon} aria-hidden="true" />}
+                  {tr(s.name, lang)}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="skill-block">
+          <h3 class="skill-title mono" set:html={t.toolsFrameworks} />
+          <ul class="tags tags-lg mono">
+            {
+              tools.map((s) => (
+                <li>
+                  {s.icon && <i class={s.icon} aria-hidden="true" />}
+                  {tr(s.name, lang)}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="terminal-wrap">
+        <p class="terminal-caption mono">
+          <span set:html={t.terminalHint} />
+        </p>
+        <Terminal />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMeters } from '../scripts/meters';
+
+  initMeters();
+</script>

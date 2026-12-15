@@ -1,0 +1,108 @@
+---
+import SectionHead from './SectionHead.astro';
+import { projects } from '../data/projects';
+import { contacts } from '../data/contacts';
+import { toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+/** quanti progetti mostrare al massimo: il resto è su GitHub */
+const MAX_PROJECTS = 4;
+
+const dev = import.meta.env.DEV;
+// le bozze si vedono solo in sviluppo
+const visible = projects.filter((p) => dev || !p.draft).slice(0, MAX_PROJECTS);
+const github = contacts.find((c) => c.key === 'github')!;
+---
+
+<section class="section" id="projects">
+  <div class="wrap section-grid">
+    <SectionHead index={3} title={t.projects} />
+    <div class="section-body">
+      <ol class="projects">
+        {
+          visible.map((p, i) => {
+            const hasMedia = Boolean(p.media?.length) || (dev && Boolean(p.imageTodo));
+            return (
+              <li class:list={['project', { 'project-draft': p.draft, 'project-no-media': !hasMedia }]}>
+                {p.media?.length ? (
+                  <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label={p.title}>
+                    <div class="carousel-track" tabindex="0">
+                      {p.media.map((m) => (
+                        <figure class="project-media">
+                          <img src={m.src} alt={m.alt[lang]} width={m.width} height={m.height} loading="lazy" decoding="async" />
+                          {m.caption && <figcaption class="mono">{m.caption[lang]}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                    {p.media.length > 1 && (
+                      <>
+                        <button type="button" class="carousel-btn carousel-prev" data-dir="-1" aria-label={t.prevImage} hidden>
+                          <span aria-hidden="true">←</span>
+                        </button>
+                        <button type="button" class="carousel-btn carousel-next" data-dir="1" aria-label={t.nextImage} hidden>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                        <p class="carousel-count mono" aria-live="polite" hidden>
+                          <span data-current>1</span> / {p.media.length}
+                        </p>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  hasMedia && (
+                    <div class="project-media-todo mono">
+                      <span>TODO: {p.imageTodo}</span>
+                    </div>
+                  )
+                )}
+                <div class="project-text">
+                  <p class="project-meta mono">
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    {p.draft && <span class="project-draft-tag">draft · dev only</span>}
+                  </p>
+                  <h3>{p.title}</h3>
+                  <p class="project-context">{p.context[lang]}</p>
+                  <p class="project-desc">{p.description[lang]}</p>
+                  {p.tags.length > 0 && (
+                    <ul class="tags mono">
+                      {p.tags.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {p.links && (
+                    <p class="project-links">
+                      {p.links.map((l) => (
+                        <a class="link-arrow" href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label[lang]} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+        <li class="project-more">
+          <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label={t.moreOnGithubAria}>
+            <span class="project-more-plus" aria-hidden="true">+</span>
+            <span class="project-more-label">
+              {t.moreOnGithub}
+              <span class="mono">{github.handle}</span>
+            </span>
+            <span class="project-more-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCarousels } from '../scripts/carousel';
+
+  initCarousels();
+</script>

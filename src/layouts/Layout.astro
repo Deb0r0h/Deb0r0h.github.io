@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'devicon/devicon.min.css';
+import '../styles/style.css';
+import StructuredData from '../components/StructuredData.astro';
+import { site } from '../data/site';
+import { defaultLang, homePath, languages, toLang, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** percorso della pagina dopo la home della lingua (es. `privacy/`); vuoto per la home */
+  path?: string;
+}
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { title, description = t.metaDescription, path = '' } = Astro.props;
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+  lang: l,
+  href: new URL(homePath(l) + path, Astro.site).href,
+}));
+const canonical = new URL(homePath(lang) + path, Astro.site).href;
+const ogImage = new URL('/img/foto_profilo.jpeg', Astro.site).href;
+const ogLocale: Record<Lang, string> = { en: 'en_US', it: 'it_IT' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="icon" href="/img/coding.png" type="image/png" />
+    <title>{title}</title>
+    <meta name="author" content={site.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePath(defaultLang) + path, Astro.site).href} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
+
+    <!-- anteprime social (LinkedIn, WhatsApp, Slack…) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={t.portraitAlt} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {(Object.keys(languages) as Lang[]).filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta property="profile:first_name" content="Gabriel" />
+    <meta property="profile:last_name" content="Taormina" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <StructuredData />
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    <slot />
+  </body>
+</html>

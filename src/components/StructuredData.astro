@@ -1,0 +1,90 @@
+---
+// Dati strutturati schema.org (JSON-LD): descrivono in modo esplicito chi è la persona del sito
+// a motori di ricerca e assistenti AI. Generati dagli stessi dati mostrati in pagina.
+import { site } from '../data/site';
+import { contacts } from '../data/contacts';
+import { education, experience } from '../data/resume';
+import { programming, other } from '../data/skills';
+import { homePath, toLang, tr, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const origin = Astro.site!.href;
+const pageUrl = new URL(homePath(lang), Astro.site).href;
+const personId = `${origin}#person`;
+
+const email = contacts.find((c) => c.key === 'email')?.handle;
+const sameAs = contacts.filter((c) => c.external).map((c) => c.href);
+const current = experience.find((e) => e.company && e.period.endsWith('ongoing'));
+const universities = [...new Set(education.filter((e) => e.place?.en.startsWith('University')).map((e) => tr(e.place!, lang).replace(/, IT$/, '')))];
+
+const knowsAbout = [
+  'Software engineering',
+  'Artificial intelligence',
+  'Machine learning',
+  'Robotics',
+  'Computer vision',
+  '3D reconstruction',
+  'Gaussian Splatting',
+  'Natural language processing',
+  'Full stack development',
+  'Mobile development',
+  ...programming.skills.map((s) => tr(s.name, 'en')),
+  ...other.columns.flat().map((s) => tr(s.name, 'en')),
+];
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      givenName: 'Gabriel',
+      familyName: 'Taormina',
+      url: origin,
+      image: new URL('/img/foto_profilo.jpeg', Astro.site).href,
+      description: t.metaDescription,
+      jobTitle: site.role,
+      ...(current?.company && {
+        worksFor: { '@type': 'Organization', name: current.company.name, url: current.company.url },
+      }),
+      address: { '@type': 'PostalAddress', addressLocality: lang === 'it' ? 'Venezia' : 'Venice', addressCountry: 'IT' },
+      alumniOf: universities.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+      hasCredential: education
+        .filter((e) => e.place?.en.startsWith('University'))
+        .map((e) => ({
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: [tr(e.title, lang), e.subtitle && tr(e.subtitle, lang)].filter(Boolean).join(', '),
+        })),
+      knowsAbout,
+      knowsLanguage: ['it', 'en', 'es', 'de'],
+      ...(email && { email: `mailto:${email}` }),
+      sameAs,
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${pageUrl}#profilepage`,
+      url: pageUrl,
+      name: `${site.name} · ${site.role}`,
+      inLanguage: lang,
+      mainEntity: { '@id': personId },
+      isPartOf: { '@id': `${origin}#website` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}#website`,
+      url: origin,
+      name: site.name,
+      inLanguage: ['en', 'it'],
+      publisher: { '@id': personId },
+    },
+  ],
+};
+
+// `<` escapato per non chiudere per sbaglio il tag <script>
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

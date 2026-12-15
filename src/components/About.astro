@@ -1,0 +1,44 @@
+---
+import SectionHead from './SectionHead.astro';
+import { toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const facts = {
+  en: [
+    { k: 'Born', v: '27.12.1999, Verona' },
+    { k: 'Based in', v: 'Venice, IT' },
+    { k: 'Now', v: 'Software engineer at PLANK' },
+    { k: 'Studied', v: 'MSc AI & Robotics, UniPD' },
+  ],
+  it: [
+    { k: 'Nato', v: '27.12.1999, Verona' },
+    { k: 'Vivo a', v: 'Venezia, IT' },
+    { k: 'Oggi', v: 'Software engineer in PLANK' },
+    { k: 'Studi', v: 'LM AI & Robotics, UniPD' },
+  ],
+}[lang];
+---
+
+<section class="section" id="about">
+  <div class="wrap section-grid">
+    <SectionHead index={1} title={t.about} />
+    <div class="section-body about">
+      <p class="about-lead">{t.aboutLead}</p>
+      <div class="about-side">
+        <img class="about-photo" src="/img/foto_profilo.jpeg" width="344" height="332" alt={t.portraitAlt} />
+        <dl class="facts">
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

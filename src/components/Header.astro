@@ -1,0 +1,100 @@
+---
+import { nav, site } from '../data/site';
+import { homePath, languages, toLang, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  /** percorso della sottopagina (es. `privacy/`); vuoto sulla home */
+  path?: string;
+}
+
+const { path = '' } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+// sulle sottopagine le ancore puntano alla home della lingua
+const home = path ? homePath(lang) : '';
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={home || '#top'} aria-label={`${site.name}, ${t.backToTop}`}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <path d="M9 11l5 5-5 5" />
+          <path class="brand-cursor" d="M17 21h6" />
+        </svg>
+      </span>
+      <span class="brand-name" aria-hidden="true" data-words={JSON.stringify(site.roles)}>{site.roles[0]}</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-label">{t.menu}</span>
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label={t.sections}>
+      <ol>
+        {
+          nav.map((item, i) => (
+            <li>
+              <a href={`${home}#${item.id}`}>
+                <span class="nav-index">{String(i + 1).padStart(2, '0')}</span>
+                {item.label[lang]}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+
+      <ul class="lang-switch mono" aria-label={t.language}>
+        {
+          (Object.keys(languages) as Lang[]).map((l) => (
+            <li>
+              <a
+                href={homePath(l) + path}
+                hreflang={l}
+                lang={l}
+                title={languages[l]}
+                aria-label={languages[l]}
+                aria-current={l === lang ? 'true' : undefined}
+                class:list={{ 'is-current': l === lang }}
+              >
+                {l.toUpperCase()}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initNav } from '../scripts/nav';
+
+  initNav();
+
+  // il nome accanto al logo si cancella e si riscrive alternando i ruoli
+  const el = document.querySelector<HTMLElement>('.brand-name[data-words]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce) {
+    const words: string[] = JSON.parse(el.dataset.words ?? '[]');
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const loop = async () => {
+      for (let i = 0; ; i = (i + 1) % words.length) {
+        const current = words[i];
+        const next = words[(i + 1) % words.length];
+        await wait(3200);
+        for (let n = current.length; n >= 0; n--) {
+          el.textContent = current.slice(0, n);
+          await wait(35);
+        }
+        await wait(300);
+        for (let n = 1; n <= next.length; n++) {
+          el.textContent = next.slice(0, n);
+          await wait(70);
+        }
+      }
+    };
+    loop();
+  }
+</script>

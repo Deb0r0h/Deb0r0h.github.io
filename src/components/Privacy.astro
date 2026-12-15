@@ -1,0 +1,44 @@
+---
+// privacy e cookie policy, uguale per tutte le lingue: legge la lingua da Astro.currentLocale
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { contacts } from '../data/contacts';
+import { lead, sections, updated, type Block } from '../data/privacy';
+import { homePath, toLang, useTranslations } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const email = contacts.find((c) => c.key === 'email')!.handle;
+const fill = (html: string) => html.replaceAll('{email}', email);
+const blocks = (body: Block[]) => body.map((b) => (typeof b === 'string' ? { p: fill(b) } : { list: b.list.map(fill) }));
+---
+
+<Layout title={`${t.privacyTitle} · Gabriel Taormina`} description={t.privacyDescription} path="privacy/">
+  <Header path="privacy/" />
+  <main id="main" class="legal">
+    <div class="wrap">
+      <div class="legal-inner">
+        <a class="legal-back mono" href={homePath(lang)}>← {t.backToSite}</a>
+        <h1>{t.privacyTitle}</h1>
+        <p class="legal-updated mono">{t.privacyUpdated}: {updated[lang]}</p>
+        <p class="legal-lead" set:html={lead[lang]} />
+
+        {
+          sections.map((s, i) => (
+            <section id={s.id} aria-labelledby={`${s.id}-title`}>
+              <h2 id={`${s.id}-title`}>
+                <span class="section-index mono">{String(i + 1).padStart(2, '0')}</span>
+                {s.title[lang]}
+              </h2>
+              {blocks(s.body[lang]).map((b) =>
+                'p' in b ? <p set:html={b.p} /> : <ul>{b.list.map((li) => <li set:html={li} />)}</ul>,
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
