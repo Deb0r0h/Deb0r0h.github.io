@@ -65,8 +65,8 @@ export const projects: Project[] = [
       it: 'Tirocinio di ricerca e tesi magistrale · DEI, Università di Padova & Flexsight',
     },
     description: {
-      en: 'Compression of 2D Gaussian Splatting models. Gaussian parameters are vector-quantized with K-means codebooks while training on the full-precision copy through gradient copy, fully transparent Gaussians are pruned, and a custom CUDA kernel renders the quantized scene. The model goes from about 1 GB to 500 MB.',
-      it: 'Compressione di modelli 2D Gaussian Splatting. I parametri delle gaussiane vengono quantizzati vettorialmente con codebook K-means, addestrando la copia a precisione piena tramite gradient copy; le gaussiane completamente trasparenti vengono potate e un kernel CUDA custom renderizza la scena quantizzata. Il modello passa da circa 1 GB a 500 MB.',
+      en: 'Compression of 2D Gaussian Splatting models. Gaussian parameters are vector-quantized with K-means codebooks while training on the full-precision copy through gradient copy, fully transparent Gaussians are pruned, and a custom CUDA kernel renders the quantized scene.',
+      it: 'Compressione di modelli 2D Gaussian Splatting. I parametri delle gaussiane vengono quantizzati vettorialmente con codebook K-means, addestrando la copia a precisione piena tramite gradient copy; le gaussiane completamente trasparenti vengono potate e un kernel CUDA custom renderizza la scena quantizzata.',
     },
     tags: ['2DGS', '3DGS', 'Vector quantization', 'CUDA', 'PyTorch'],
     links: [

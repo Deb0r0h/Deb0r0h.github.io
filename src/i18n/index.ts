@@ -42,7 +42,7 @@ export const ui = {
     language: 'Language',
     intro: 'Intro',
     heroLead:
-      'I build web and mobile software at <a href="https://www.plank.global/public/" target="_blank" rel="noopener">PLANK</a>. Before that, I studied how robots move and how machines see: MSc in Computer Engineering, AI &amp; Robotics at the University of Padua.',
+      'I build web and mobile software at <a href="https://www.plank.global/public/" target="_blank" rel="noopener">PLANK</a>. Before that, I studied how robots move and how machines see: MSc in Computer Engineering, AI &amp; Robotics',
     splatCaption: 'A robotic arm as',
     splatGaussians: '3D gaussians',
     splatHint: 'drag to rotate',
@@ -52,7 +52,7 @@ export const ui = {
     portraitAlt: 'Portrait of Gabriel Taormina',
     resume: 'Resume',
     resumeIntro:
-      "Bachelor's and master's in Computer Engineering, the second in Artificial Intelligence &amp; Robotics. Along the way I specialized in <strong>autonomous and industrial robots</strong>, <strong>computer vision</strong> and <strong>natural language processing</strong>. Today I'm a software engineer at PLANK.",
+      "Bachelor's and master's in Computer Engineering. Along the way I specialized in <strong>autonomous and industrial robots</strong>, <strong>computer vision</strong> and <strong>natural language processing</strong>. Today I'm a software engineer at PLANK.",
     downloadCv: 'Download CV',
     experience: 'Experience',
     education: 'Education',
@@ -68,7 +68,7 @@ export const ui = {
     terminalHint: 'type <kbd>help</kbd>',
     contact: 'Contact',
     contactIntro:
-      "I'm open to new opportunities and collaborations. Drop me a line, I usually reply within a couple of days.",
+      "I'm open to exploring new opportunities and collaborations please contact me here:",
     outOf: 'out of',
   },
   it: {
@@ -90,17 +90,17 @@ export const ui = {
     language: 'Lingua',
     intro: 'Introduzione',
     heroLead:
-      'Sviluppo software web e mobile in <a href="https://www.plank.global/public/" target="_blank" rel="noopener">PLANK</a>. Prima ho studiato come si muovono i robot e come vedono le macchine: laurea magistrale in Ingegneria Informatica, AI &amp; Robotics all’Università di Padova.',
+      'Sviluppo software web e mobile in <a href="https://www.plank.global/public/" target="_blank" rel="noopener">PLANK</a>. Prima ho studiato come si muovono i robot e come vedono le macchine: laurea magistrale in Ingegneria Informatica, AI &amp; Robotics',
     splatCaption: 'Un braccio robotico in',
     splatGaussians: 'gaussiane 3D',
     splatHint: 'trascina per ruotare',
     about: 'Chi sono',
     aboutLead:
-      'Appassionato di tecnologia, ricerca e sviluppo software. Mi interessa in particolare l’intelligenza artificiale e come può essere usata per migliorare la vita. Vivo a Venezia, ma c’è un mondo intero da scoprire.',
+      'Appassionato di tecnologia, ricerca e sviluppo software. Mi interessa in particolare l’intelligenza artificiale e come può essere usata per migliorare la vita di tutti i giorni. Vivo a Venezia, ma c’è un mondo intero da scoprire.',
     portraitAlt: 'Ritratto di Gabriel Taormina',
     resume: 'Percorso',
     resumeIntro:
-      'Laurea triennale e magistrale in Ingegneria Informatica, la seconda in Artificial Intelligence &amp; Robotics. Lungo la strada mi sono specializzato in <strong>robot autonomi e industriali</strong>, <strong>computer vision</strong> e <strong>natural language processing</strong>. Oggi sono software engineer in PLANK.',
+      'Laurea triennale e magistrale in Ingegneria Informatica. Lungo la strada mi sono specializzato in <strong>robot autonomi e industriali</strong>, <strong>computer vision</strong> e <strong>natural language processing</strong>. Oggi sono software engineer in PLANK.',
     downloadCv: 'Scarica il CV',
     experience: 'Esperienza',
     education: 'Formazione',
@@ -116,7 +116,7 @@ export const ui = {
     terminalHint: 'scrivi <kbd>help</kbd>',
     contact: 'Contatti',
     contactIntro:
-      'Sono aperto a nuove opportunità e collaborazioni. Scrivimi, di solito rispondo entro un paio di giorni.',
+      'Sono aperto a esplorare nuove opportunità e collaborazioni, contattami qui:',
     outOf: 'su',
   },
 } satisfies Record<Lang, Record<string, string>>;
